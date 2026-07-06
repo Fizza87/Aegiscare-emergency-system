@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.aegiscare.controller.LoginController"
+           styleClass="root-background">
+
+    <VBox alignment="CENTER" maxWidth="420" maxHeight="520" styleClass="auth-card">
+        <padding>
+            <Insets top="45" right="45" bottom="45" left="45"/>
+        </padding>
+
+        <Label text="AegisCare" styleClass="brand-title"/>
+        <Label text="Emergency Medical Center" styleClass="brand-subtitle"/>
+
+        <VBox styleClass="form-spacing">
+            <Label text="Username" styleClass="field-label"/>
+            <TextField fx:id="usernameField" promptText="Enter your username" styleClass="text-input"/>
+
+            <Label text="Password" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" promptText="Enter your password" styleClass="text-input"/>
+
+            <Label fx:id="errorLabel" styleClass="error-text" visible="false" wrapText="true"/>
+
+            <Button text="Log In" onAction="#handleLogin" styleClass="primary-button" maxWidth="Infinity"/>
+
+            <HBox alignment="CENTER" styleClass="link-row">
+                <Label text="Don't have an account?" styleClass="muted-text"/>
+                <Hyperlink text="Register here" onAction="#goToRegister" styleClass="link-text"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</StackPane>

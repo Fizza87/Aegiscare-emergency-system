@@ -1,0 +1,363 @@
+/*
+  style.css - AegisCare Emergency Medical Center
+  Color palette (as requested):
+    Rose Pink : #FF677D
+    Soft Pink : #F8A3A0
+    Gold      : #D39D3D
+    Deep Maroon: #7D1F1F
+    Black     : #0D0B0C
+*/
+
+.root {
+    -pink-primary: #FF677D;
+    -pink-soft: #F8A3A0;
+    -gold: #D39D3D;
+    -maroon: #7D1F1F;
+    -black: #0D0B0C;
+    -surface: #1A1517;
+    -surface-light: #241C1F;
+    -text-light: #F5EDEE;
+    -text-muted: #C9B8BA;
+
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ============ BACKGROUNDS ============ */
+
+.root-background {
+    -fx-background-color: linear-gradient(to bottom right, -black, -maroon 140%);
+}
+
+.dashboard-content {
+    -fx-background-color: transparent;
+}
+
+.transparent-scroll, .transparent-scroll .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ============ TOP BAR ============ */
+
+.top-bar {
+    -fx-background-color: -surface;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.55), 12, 0, 0, 3);
+}
+
+.topbar-brand {
+    -fx-text-fill: -pink-soft;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.topbar-welcome {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 14px;
+}
+
+/* ============ AUTH CARD (Login / Register) ============ */
+
+.auth-card {
+    -fx-background-color: -surface;
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-border-color: derive(-maroon, 20%);
+    -fx-border-width: 1.2;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 30, 0, 0, 10);
+    -fx-spacing: 6;
+}
+
+.brand-title {
+    -fx-text-fill: -pink-primary;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 13px;
+    -fx-padding: 0 0 20 0;
+}
+
+.form-spacing {
+    -fx-spacing: 8;
+}
+
+.field-label {
+    -fx-text-fill: -pink-soft;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 6 0 0 2;
+}
+
+.link-row {
+    -fx-spacing: 6;
+    -fx-padding: 14 0 0 0;
+}
+
+.muted-text {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 12px;
+}
+
+.link-text {
+    -fx-text-fill: -gold;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-underline: false;
+}
+
+.link-text:hover {
+    -fx-text-fill: -pink-primary;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+/* ============ INPUTS ============ */
+
+.text-input, .combo-box, .text-field, .password-field {
+    -fx-background-color: -surface-light;
+    -fx-text-fill: -text-light;
+    -fx-prompt-text-fill: #6E5C5F;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: transparent;
+    -fx-border-width: 1.6;
+    -fx-padding: 9 12 9 12;
+    -fx-font-size: 13px;
+}
+
+.text-input:focused, .combo-box:focused, .text-field:focused, .password-field:focused {
+    -fx-border-color: -pink-primary;
+    -fx-effect: dropshadow(gaussian, rgba(255,103,125,0.35), 10, 0, 0, 0);
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: -text-light;
+    -fx-background-color: -surface-light;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: -surface-light;
+    -fx-border-color: -maroon;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: -pink-primary;
+    -fx-text-fill: -black;
+}
+
+/* Radio buttons */
+.radio-button {
+    -fx-text-fill: -text-light;
+    -fx-font-size: 13px;
+}
+.radio-button .radio {
+    -fx-background-color: -surface-light;
+    -fx-border-color: -text-muted;
+}
+.radio-emergency:selected .radio { -fx-border-color: -pink-primary; }
+.radio-emergency:selected .dot { -fx-background-color: -pink-primary; }
+.radio-regular:selected .radio { -fx-border-color: -gold; }
+.radio-regular:selected .dot { -fx-background-color: -gold; }
+
+/* ============ BUTTONS ============ */
+
+.button {
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 9;
+    -fx-padding: 10 22 10 22;
+}
+
+.primary-button {
+    -fx-background-color: linear-gradient(to right, -pink-primary, derive(-pink-primary, -10%));
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(255,103,125,0.35), 12, 0, 0, 4);
+}
+.primary-button:hover {
+    -fx-background-color: linear-gradient(to right, derive(-pink-primary, 15%), -pink-primary);
+    -fx-effect: dropshadow(gaussian, rgba(255,103,125,0.6), 18, 0, 0, 6);
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+.primary-button:pressed {
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+}
+
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -pink-soft;
+    -fx-border-color: -pink-soft;
+    -fx-border-width: 1.4;
+    -fx-border-radius: 9;
+}
+.secondary-button:hover {
+    -fx-background-color: rgba(248,163,160,0.14);
+    -fx-text-fill: white;
+    -fx-border-color: -pink-primary;
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+.secondary-button:pressed {
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+}
+
+.danger-button {
+    -fx-background-color: linear-gradient(to right, -maroon, derive(-maroon, 20%));
+    -fx-text-fill: -pink-soft;
+    -fx-effect: dropshadow(gaussian, rgba(125,31,31,0.5), 12, 0, 0, 4);
+}
+.danger-button:hover {
+    -fx-background-color: linear-gradient(to right, derive(-maroon, 30%), -maroon);
+    -fx-text-fill: white;
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+.danger-button:pressed {
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+}
+
+.action-button {
+    -fx-background-color: -surface-light;
+    -fx-text-fill: -text-light;
+    -fx-border-color: -gold;
+    -fx-border-width: 1.3;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-font-size: 14px;
+    -fx-pref-width: 250px;
+    -fx-pref-height: 68px;
+}
+.action-button:hover {
+    -fx-background-color: -gold;
+    -fx-text-fill: -black;
+    -fx-effect: dropshadow(gaussian, rgba(211,157,61,0.55), 18, 0, 0, 6);
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+}
+.action-button:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+/* ============ TEXT STATES ============ */
+
+.error-text {
+    -fx-text-fill: #FF8A8A;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 4 0 0 2;
+}
+
+.success-text {
+    -fx-text-fill: #8CE99A;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 4 0 0 2;
+}
+
+.empty-text {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 14px;
+    -fx-font-style: italic;
+    -fx-padding: 30 0 0 0;
+}
+
+.page-title {
+    -fx-text-fill: -pink-soft;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-text-fill: -gold;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+/* ============ STAT CARDS ============ */
+
+.stat-card {
+    -fx-background-radius: 14;
+    -fx-pref-width: 200px;
+    -fx-pref-height: 100px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 14, 0, 0, 5);
+}
+.stat-card:hover {
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+.stat-card-critical { -fx-background-color: linear-gradient(to bottom right, -maroon, #4c1212); }
+.stat-card-gold { -fx-background-color: linear-gradient(to bottom right, -gold, #a97a26); }
+.stat-card-pink { -fx-background-color: linear-gradient(to bottom right, -pink-primary, #c94a5c); }
+
+.stat-label {
+    -fx-text-fill: rgba(255,255,255,0.85);
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+.stat-number {
+    -fx-text-fill: white;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+/* ============ FORM CARD ============ */
+
+.form-card {
+    -fx-background-color: -surface;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: derive(-maroon, 15%);
+    -fx-border-width: 1.2;
+    -fx-padding: 30;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 20, 0, 0, 8);
+}
+
+/* ============ TABLE ============ */
+
+.data-table {
+    -fx-background-color: -surface;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: derive(-maroon, 15%);
+    -fx-border-width: 1;
+}
+.data-table .column-header-background {
+    -fx-background-color: -maroon;
+    -fx-background-radius: 12 12 0 0;
+}
+.data-table .column-header, .data-table .filler {
+    -fx-background-color: transparent;
+    -fx-size: 40px;
+}
+.data-table .column-header .label {
+    -fx-text-fill: -pink-soft;
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+}
+.data-table .table-row-cell {
+    -fx-background-color: -surface;
+    -fx-text-fill: -text-light;
+    -fx-border-color: transparent transparent #2B2224 transparent;
+}
+.data-table .table-row-cell:odd {
+    -fx-background-color: -surface-light;
+}
+.data-table .table-row-cell:hover {
+    -fx-background-color: rgba(255,103,125,0.16);
+}
+.data-table .table-row-cell:selected {
+    -fx-background-color: rgba(211,157,61,0.35);
+}
+.data-table .table-cell {
+    -fx-text-fill: -text-light;
+    -fx-alignment: CENTER-LEFT;
+}
+.data-table .scroll-bar .thumb {
+    -fx-background-color: -pink-primary;
+}

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.aegiscare.controller.DashboardController"
+            styleClass="root-background">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="top-bar">
+            <padding><Insets top="18" right="30" bottom="18" left="30"/></padding>
+            <Label text="AegisCare" styleClass="topbar-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="welcomeLabel" text="Welcome" styleClass="topbar-welcome"/>
+            <Button text="Log Out" onAction="#handleLogout" styleClass="secondary-button">
+                <HBox.margin><Insets left="18"/></HBox.margin>
+            </Button>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="30" alignment="TOP_CENTER" styleClass="dashboard-content">
+            <padding><Insets top="35" right="40" bottom="35" left="40"/></padding>
+
+            <Label text="Hospital Overview" styleClass="page-title"/>
+
+            <HBox spacing="22" alignment="CENTER">
+                <VBox styleClass="stat-card, stat-card-critical" alignment="CENTER" spacing="6">
+                    <Label text="Emergency Waiting" styleClass="stat-label"/>
+                    <Label fx:id="emergencyCountLabel" text="0" styleClass="stat-number"/>
+                </VBox>
+                <VBox styleClass="stat-card, stat-card-gold" alignment="CENTER" spacing="6">
+                    <Label text="Regular Waiting" styleClass="stat-label"/>
+                    <Label fx:id="regularCountLabel" text="0" styleClass="stat-number"/>
+                </VBox>
+                <VBox styleClass="stat-card, stat-card-pink" alignment="CENTER" spacing="6">
+                    <Label text="Patients Treated" styleClass="stat-label"/>
+                    <Label fx:id="treatedCountLabel" text="0" styleClass="stat-number"/>
+                </VBox>
+            </HBox>
+
+            <Label text="Quick Actions" styleClass="section-title"/>
+
+            <GridPane hgap="22" vgap="22" alignment="CENTER">
+                <Button text="＋ Add New Patient" onAction="#goToAddPatient"
+                        styleClass="action-button" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Button text="🚑 Emergency Queue" onAction="#goToEmergencyQueue"
+                        styleClass="action-button" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Button text="🧾 Regular Queue" onAction="#goToRegularQueue"
+                        styleClass="action-button" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Button text="📋 Treatment History" onAction="#goToHistory"
+                        styleClass="action-button" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+    </center>
+</BorderPane>

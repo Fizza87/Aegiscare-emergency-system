@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.aegiscare.controller.AddPatientController"
+            styleClass="root-background">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="top-bar">
+            <padding><Insets top="18" right="30" bottom="18" left="30"/></padding>
+            <Button text="← Back" onAction="#goBack" styleClass="secondary-button"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Add New Patient" styleClass="topbar-brand"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="transparent-scroll">
+            <VBox alignment="TOP_CENTER" spacing="16" styleClass="dashboard-content">
+                <padding><Insets top="30" right="40" bottom="40" left="40"/></padding>
+
+                <VBox maxWidth="560" styleClass="form-card" spacing="14">
+
+                    <Label text="Patient Name *" styleClass="field-label"/>
+                    <TextField fx:id="nameField" promptText="Full name" styleClass="text-input"/>
+
+                    <HBox spacing="14">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Age *" styleClass="field-label"/>
+                            <TextField fx:id="ageField" promptText="Age" styleClass="text-input"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Gender *" styleClass="field-label"/>
+                            <ComboBox fx:id="genderBox" promptText="Select gender" maxWidth="Infinity" styleClass="text-input"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label text="Condition / Complaint *" styleClass="field-label"/>
+                    <TextField fx:id="conditionField" promptText="e.g. Chest pain, fracture, fever..." styleClass="text-input"/>
+
+                    <Label text="Contact Number" styleClass="field-label"/>
+                    <TextField fx:id="contactField" promptText="e.g. 0300-1234567" styleClass="text-input"/>
+
+                    <Label text="Patient Type *" styleClass="field-label"/>
+                    <HBox spacing="24">
+                        <fx:define>
+                            <ToggleGroup fx:id="patientTypeGroup"/>
+                        </fx:define>
+                        <RadioButton fx:id="emergencyRadio" text="Emergency" selected="true"
+                                     toggleGroup="$patientTypeGroup" styleClass="radio-emergency"/>
+                        <RadioButton fx:id="regularRadio" text="Regular"
+                                     toggleGroup="$patientTypeGroup" styleClass="radio-regular"/>
+                    </HBox>
+
+                    <Label text="Severity Level (Emergency only) *" styleClass="field-label"/>
+                    <ComboBox fx:id="severityBox" promptText="Select severity" maxWidth="Infinity" styleClass="text-input"/>
+
+                    <Label fx:id="messageLabel" visible="false" wrapText="true"/>
+
+                    <Button text="Add Patient to Queue" onAction="#handleAddPatient"
+                            styleClass="primary-button" maxWidth="Infinity">
+                        <VBox.margin><Insets top="8"/></VBox.margin>
+                    </Button>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

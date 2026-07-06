@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.aegiscare.controller.RegisterController"
+           styleClass="root-background">
+
+    <VBox alignment="CENTER" maxWidth="440" maxHeight="620" styleClass="auth-card">
+        <padding>
+            <Insets top="40" right="45" bottom="40" left="45"/>
+        </padding>
+
+        <Label text="Create Account" styleClass="brand-title"/>
+        <Label text="Join the AegisCare staff team" styleClass="brand-subtitle"/>
+
+        <VBox styleClass="form-spacing">
+            <Label text="Full Name" styleClass="field-label"/>
+            <TextField fx:id="fullNameField" promptText="e.g. Dr. Sara Khan" styleClass="text-input"/>
+
+            <Label text="Username" styleClass="field-label"/>
+            <TextField fx:id="usernameField" promptText="Choose a username" styleClass="text-input"/>
+
+            <Label text="Password" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" promptText="Choose a password" styleClass="text-input"/>
+
+            <Label text="Confirm Password" styleClass="field-label"/>
+            <PasswordField fx:id="confirmPasswordField" promptText="Re-enter password" styleClass="text-input"/>
+
+            <Label fx:id="messageLabel" visible="false" wrapText="true"/>
+
+            <Button text="Register" onAction="#handleRegister" styleClass="primary-button" maxWidth="Infinity"/>
+
+            <HBox alignment="CENTER" styleClass="link-row">
+                <Label text="Already have an account?" styleClass="muted-text"/>
+                <Hyperlink text="Log in" onAction="#goToLogin" styleClass="link-text"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</StackPane>

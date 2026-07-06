@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.aegiscare.controller.RegularQueueController"
+            styleClass="root-background">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="top-bar">
+            <padding><Insets top="18" right="30" bottom="18" left="30"/></padding>
+            <Button text="← Back" onAction="#goBack" styleClass="secondary-button"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Regular Queue (Linked List FIFO)" styleClass="topbar-brand"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="16" styleClass="dashboard-content">
+            <padding><Insets top="24" right="35" bottom="24" left="35"/></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <Label fx:id="countLabel" text="0 patient(s) waiting" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Refresh" onAction="#handleRefresh" styleClass="secondary-button"/>
+                <Button text="Treat Next Patient" onAction="#handleTreatNext" styleClass="primary-button"/>
+            </HBox>
+
+            <Label fx:id="emptyLabel" text="No regular patients waiting. 🎉" styleClass="empty-text" visible="false"/>
+
+            <TableView fx:id="table" styleClass="data-table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="nameColumn" text="Name" prefWidth="160"/>
+                    <TableColumn fx:id="ageColumn" text="Age" prefWidth="60"/>
+                    <TableColumn fx:id="genderColumn" text="Gender" prefWidth="100"/>
+                    <TableColumn fx:id="conditionColumn" text="Condition" prefWidth="230"/>
+                    <TableColumn fx:id="contactColumn" text="Contact" prefWidth="140"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
